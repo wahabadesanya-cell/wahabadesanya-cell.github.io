@@ -5,7 +5,7 @@
 Adesanya AI Advisory is a legal and compliance advisory practice, not a generic AI consultancy. Engagements are fixed-fee, agreed in writing before work begins. All content below reflects the EU AI Act (Regulation 2024/1689) and related instruments as amended by Regulation (EU) 2026/1744.
 
 ## Who we help
-Organisations providing or deploying AI in the EU market; Nigerian companies whose AI or data products reach European users; European companies using Nigerian AI or data vendors; boards and legal/compliance teams needing a defensible written position meeting duties already in application (AI literacy, general-purpose AI models and Article 50 transparency) and preparing for 2 December 2026, 2 December 2027 (Annex III) and 2 August 2028 (Annex I).
+Organisations providing or deploying AI in the EU market; Nigerian companies whose AI or data products reach European users; European companies using Nigerian AI or data vendors; boards and legal/compliance teams needing a defensible written position meeting duties already in application (AI literacy, general-purpose AI models, Article 50 transparency and, from 2 December 2026, the added Article 5 prohibitions) and preparing for 2 December 2027 (Annex III) and 2 August 2028 (Annex I).
 
 ## Core services
 - [Services & Engagements](https://adesanyaaiadvisory.com/services.html): EU AI Act Readiness Assessment, Readiness Sprint, AI & Technology Contract Review, AI Governance Programme (ISO/IEC 42001-aligned), AI Governance Retainer. Fixed fees agreed in writing.

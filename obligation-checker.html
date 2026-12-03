@@ -180,10 +180,12 @@
 <!-- Q4 -->
 <div class="card q hide" id="q3">
   <div class="qnum">Question 4 of 6 · High-risk areas</div>
-  <h2>Is AI used in any of these Annex III areas?</h2>
-  <p class="qhelp">These are the AI Act's designated high-risk use categories.</p>
+  <h2>Is AI used in any of these high-risk settings?</h2>
+  <p class="qhelp">Annex III use areas, and products covered by Annex I.</p>
   <div class="opts">
     <label class="opt"><input type="radio" name="hr" value="yes"><span>Yes — one or more of: <b>employment/HR screening · credit scoring or essential services · biometrics · education · critical infrastructure · law enforcement · migration · justice</b></span></label>
+    <label class="opt"><input type="radio" name="hr" value="product"><span>Yes, in a product: our AI is a safety component of, or is itself, a product under Annex I law needing third-party assessment (for example a medical device or toy)</span></label>
+    <label class="opt"><input type="radio" name="hr" value="both-annexes"><span>Yes, both: an Annex III area and an Annex I product</span></label>
     <label class="opt"><input type="radio" name="hr" value="unsure"><span>Not sure — some uses might qualify</span></label>
     <label class="opt"><input type="radio" name="hr" value="no"><span>No — none of those areas</span></label>
   </div>
@@ -193,9 +195,9 @@
 <div class="card q hide" id="q4">
   <div class="qnum">Question 5 of 6 · Prohibited practices screen</div>
   <h2>Do any systems do any of the following?</h2>
-  <p class="qhelp">These practices are banned outright. Most bans have applied since February 2025; two new bans added by the Digital Omnibus apply from 2 December 2026.</p>
+  <p class="qhelp">Article 5 prohibits these practices. Most prohibitions have applied since 2 February 2025; those on intimate imagery and child sexual abuse material apply from 2 December 2026.</p>
   <div class="opts">
-    <label class="opt"><input type="radio" name="proh" value="yes"><span>Possibly — we use: <b>emotion recognition in the workplace/education · social scoring · untargeted facial-image scraping · manipulative or exploitative techniques · real-time remote biometric ID in public spaces · AI that generates or manipulates realistic intimate imagery of real people without consent, or child sexual abuse material</b></span></label>
+    <label class="opt"><input type="radio" name="proh" value="yes"><span>Possibly — we use: <b>emotion recognition in the workplace/education · social scoring · untargeted facial-image scraping · manipulative or exploitative techniques · real-time remote biometric ID in public spaces · AI that generates or manipulates realistic intimate imagery of real people without consent, or child sexual abuse material · predicting criminal offences from profiling or personality traits alone · biometric categorisation inferring race, political opinions, trade union membership, beliefs, sex life or sexual orientation</b></span></label>
     <label class="opt"><input type="radio" name="proh" value="no"><span>No — none of those</span></label>
   </div>
 </div>
@@ -360,36 +362,49 @@
 
     if(ans.proh==='yes'){
       out.push(ob('⚠ Prohibited practices — immediate review needed','IN FORCE SINCE FEB 2025 · NEW BANS FROM 2 DEC 2026',
-        'One or more of your uses may fall under Article 5’s outright bans. The Digital Omnibus adds two further bans from 2 December 2026: AI systems that generate or manipulate realistic intimate imagery of an identifiable person without consent, and child sexual abuse material (Article 5(1)(ba) and (bb), subject to Article 5(1a)). These are not "high-risk with paperwork" — they are prohibited, and enforcement is live. This needs a factual legal review before anything else on this list.',
+        'One or more of your uses may fall under the Article 5 prohibitions. Points (ba) and (bb), added by the Digital Omnibus, cover AI systems that generate or manipulate realistic intimate or sexually explicit material of an identifiable person without consent, and child sexual abuse material; they apply from 2 December 2026 on the conditions in Article 5(1a) and (1b). Arrange a factual legal review before anything else on this list.',
         'Article 5 — penalties up to €35M or 7% of worldwide turnover', true));
     }
     if(ans.lit==='yes'){
       out.push(ob('AI literacy for your staff','IN FORCE FEB 2025 · AMENDED JUL 2026 · ENFORCEMENT FROM 2 AUG 2026',
-        'Article 4, as amended by the Digital Omnibus (Regulation (EU) 2026/1744), requires providers and deployers to take measures to support the AI literacy of staff and others operating AI systems on their behalf, taking into account their experience, training and the context of use. It does not require you to guarantee any specific level of literacy. The duty has applied since February 2025; national enforcement powers arrive 2 August 2026. Training records remain your evidence.',
+        'Article 4, as amended by the Digital Omnibus (Regulation (EU) 2026/1744), requires providers and deployers to take measures to support the AI literacy of staff and others operating AI systems on their behalf, taking into account their experience, training and the context of use. It does not require you to guarantee any specific level of literacy. The duty has applied since February 2025; national enforcement powers apply from 2 August 2026. Training records remain your evidence.',
         'Article 4 — applies to providers and deployers alike'));
     }
-    if(ans.chat==='yes'){
+    if(ans.chat==='yes' && role==='deployer'){
+      out.push(ob('AI that talks to people','2 AUGUST 2026',
+        'Article 50(1) places the disclosure duty on the provider, who designs the system so people know they are dealing with AI. Confirm with your supplier that the disclosure is in place.',
+        'Article 50(1), provider duty'));
+    } else if(ans.chat==='yes'){
       out.push(ob('Tell people they’re talking to AI','2 AUGUST 2026',
         'Article 50(1) requires that people interacting with an AI system are informed they are dealing with AI, unless it is obvious from context. Design the disclosure into the interface — a buried terms-page mention is weak evidence.',
         'Article 50(1) — transparency for interactive systems'));
     }
-    if(ans.gen==='new'){
+    if(role==='deployer' && (ans.gen==='new' || ans.gen==='old')){
+      out.push(ob('Marking of generated content','SUPPLIER CHECK',
+        'Article 50(2) places machine-readable marking on the provider of the generative system. Ask your supplier to confirm it. Deepfakes and AI-generated public-interest text carry your own disclosure duty under Article 50(4).',
+        'Article 50(2), provider duty; Article 50(4), deployer duty'));
+    } else if(ans.gen==='new'){
       out.push(ob('Machine-readable marking of generated content','2 AUGUST 2026 (systems newly placed on market)',
         'Article 50(2) requires outputs of generative systems to be marked machine-readable as AI-generated, as far as technically feasible. For systems newly placed on the market from 2 August 2026 the duty lands immediately.',
         'Article 50(2) — provider-side marking duty'));
     } else if(ans.gen==='old'){
-      out.push(ob('Machine-readable marking — transitional window','2 DECEMBER 2026 (Omnibus, in force)',
-        'Generative systems already on the market before 2 August 2026 get a transitional window to 2 December 2026 under the Digital Omnibus (Regulation (EU) 2026/1744, in force 27 July 2026). This is a grandfathering rule, not an exemption — use the window to implement, not to wait.',
-        'Article 50(2) + Omnibus transitional rule'));
+      out.push(ob('Machine-readable marking for systems already on the market','2 DECEMBER 2026',
+        'Generative systems placed on the market before 2 August 2026 comply with Article 50(2) from 2 December 2026 at the latest (Article 111(4), added by Regulation (EU) 2026/1744).',
+        'Article 50(2) and Article 111(4)'));
     } else if(ans.gen==='deepfake'){
       out.push(ob('Deepfake and synthetic-voice labelling','2 AUGUST 2026',
         'Article 50(4) requires clear disclosure where content constitutes a deep fake — realistic depictions of real people, places or events, including synthetic audio — and for AI-generated text published to inform the public on matters of public interest. This is the visible-label duty, on top of the machine-readable marking under Article 50(2).',
         'Article 50(4) — deployer-side disclosure duty'));
-      out.push(ob('Machine-readable marking of generated content','2 AUG 2026 NEW SYSTEMS · 2 DEC 2026 PRE-EXISTING (Omnibus)',
-        'Because you generate synthetic content, Article 50(2) marking also applies — from 2 August 2026 for systems newly placed on the market, with a transitional window to 2 December 2026 for pre-existing generative systems under the Digital Omnibus (Regulation (EU) 2026/1744, in force 27 July 2026).',
+      if(role!=='deployer') out.push(ob('Machine-readable marking of generated content','2 AUG 2026 NEW SYSTEMS · 2 DEC 2026 EARLIER SYSTEMS',
+        'Because you generate synthetic content, Article 50(2) marking also applies — from 2 August 2026 for systems newly placed on the market, and from 2 December 2026 for generative systems placed on the market before 2 August 2026 (Regulation (EU) 2026/1744).',
         'Article 50(2)'));
     }
-    if(ans.hr==='yes' || ans.hr==='unsure'){
+    if(ans.hr==='product' || ans.hr==='both-annexes'){
+      out.push(ob('High-risk AI in regulated products','2 AUGUST 2028',
+        'AI that is a safety component of, or is itself, a product covered by Annex I Union legislation and subject to third-party conformity assessment is high-risk under Article 6(1). Those obligations apply from 2 August 2028 (Regulation (EU) 2026/1744). Products listed in Section B of Annex I follow a narrower set of provisions (Article 2(2)).',
+        'Article 6(1) and Annex I'));
+    }
+    if(ans.hr==='yes' || ans.hr==='unsure' || ans.hr==='both-annexes'){
       var lead = ans.hr==='unsure' ? 'Some of your uses may fall within Annex III — the classification exercise itself is the first obligation to get right. ' : '';
       out.push(ob('High-risk regime — your runway, and your trap','2 DECEMBER 2027 · 2 AUGUST 2028 IF PRODUCT-EMBEDDED (Omnibus, in force)',
         lead+'The full high-risk obligations (risk management, data governance, logging, human oversight — Articles 9–17, plus deployer duties under Article 26) are deferred to 2 December 2027 by the Digital Omnibus (Regulation (EU) 2026/1744, in force 27 July 2026, an unconditional calendar date). High-risk AI that is a safety component of a product covered by Annex I sectoral law, such as medical devices or toys, follows a later date of 2 August 2028. One caution: the transparency and literacy duties above still land in 2026 regardless.',

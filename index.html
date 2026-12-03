@@ -681,11 +681,11 @@
 document.addEventListener('DOMContentLoaded',function(){
   // ---- countdown to 2 Aug 2026 enforcement ----
   (function(){
-    var target=new Date('2026-08-02T00:00:00Z');
+    var target=new Date('2027-12-02T00:00:00Z');
     var d=Math.max(0,Math.ceil((target-new Date())/86400000));
     var el=document.getElementById('h3d-cd-text');
-    if(el) el.innerHTML=(d>0? '<b>'+d+' days</b> to EU AI Act enforcement · 2 August 2026'
-                             : '<b>2 August 2026</b> · EU AI Act enforcement now live');
+    if(el) el.innerHTML=(d>0? '<b>'+d+' days</b> to Annex III high-risk obligations · 2 December 2027'
+                             : '<b>2 December 2027</b> · Annex III high-risk obligations apply');
   })();
 
   var host=document.getElementById('hero3d');
@@ -1317,11 +1317,11 @@ document.addEventListener('DOMContentLoaded',function(){
 
   var cnt=document.getElementById('ft-count');
   if(cnt){
-    var target=new Date('2026-08-02T00:00:00Z');
+    var target=new Date('2027-12-02T00:00:00Z');
     var d=Math.max(0,Math.ceil((target-new Date())/86400000));
     cnt.innerHTML = d>0
-      ? '<b>T−'+d+' DAYS</b> · EU AI ACT ENFORCEMENT · 2 AUGUST 2026'
-      : '<b>ENFORCEMENT LIVE</b> · SINCE 2 AUGUST 2026';
+      ? '<b>T−'+d+' DAYS</b> · ANNEX III HIGH-RISK · 2 DECEMBER 2027'
+      : '<b>NOW APPLIES</b> · ANNEX III HIGH-RISK · SINCE 2 DECEMBER 2027';
   }
 
   /* ---- particle chronometer ---- */
@@ -1635,9 +1635,11 @@ var AS=[
     {t:'Untargeted scraping of facial images to build recognition databases'},
     {t:'Emotion recognition in the workplace or education'},
     {t:'Biometric categorisation inferring sensitive attributes'},
-    {t:'Predictive policing based solely on profiling'}
+    {t:'Predictive policing based solely on profiling'},
+    {t:'Generates or manipulates realistic intimate or sexually explicit material of an identifiable person without consent: built for it, used for it, or able to do it foreseeably while lacking safeguards'},
+    {t:'Generates or manipulates child sexual abuse material: built for it, used for it, or able to do it foreseeably while lacking safeguards'}
   ],none:'None of these apply'},
-  {key:'high',type:'multi',q:'Is the system used in any of these areas?',sub:'These map to Annex III high-risk use cases. Tick all that apply — or none.',opts:[
+  {key:'high',type:'multi',q:'Is the system used in any of these areas?',sub:'These cover high-risk uses under Annex III and products covered by Annex I. Tick all that apply — or none.',opts:[
     {t:'Biometric identification / categorisation (permitted uses)'},
     {t:'Critical infrastructure (energy, water, transport, digital)'},
     {t:'Education or vocational training (admissions, scoring, proctoring)'},
@@ -1646,7 +1648,7 @@ var AS=[
     {t:'Law enforcement'},
     {t:'Migration, asylum, border control'},
     {t:'Administration of justice or democratic processes'},
-    {t:'A safety component of a regulated product (medical device, machinery, etc.)'}
+    {t:'A safety component of, or itself, an Annex I regulated product needing third-party assessment (for example a medical device or toy)'}
   ],none:'None of these apply'},
   {key:'limited',type:'multi',q:'Does the system do any of these?',sub:'These trigger transparency obligations under Article 50. Tick all that apply — or none.',opts:[
     {t:'Interacts directly with people (chatbot / virtual assistant)'},
@@ -1656,10 +1658,10 @@ var AS=[
   ],none:'None of these apply'}
 ];
 var AT={
-  prohibited:{cls:'prohibited',color:'#e2655b',label:'Prohibited',head:'This use appears to fall under a banned practice.',body:'Article 5 of the EU AI Act bans certain AI practices outright. If your system genuinely fits one of these, it cannot be placed on the EU market or used in the EU — redesign or discontinuation is usually required.',obligations:['Stop or fundamentally redesign the prohibited functionality','Document why the system is now out of scope of Article 5','Assess exposure for any past or ongoing use','Take urgent specialist legal advice before proceeding'],deadline:'Prohibitions are already in force since 2 February 2025.'},
-  high:{cls:'high',color:'var(--lamp-core)',label:'High-risk',head:'This is likely a high-risk AI system.',body:'High-risk systems are permitted but carry the Act\'s most substantial obligations — risk management, data governance, technical documentation, human oversight, and conformity assessment.',obligations:['Establish a risk-management system across the lifecycle','Ensure data governance and high-quality training/validation data','Prepare technical documentation and keep automatic logs','Build in meaningful human oversight','Providers: conformity assessment and EU database registration','Deployers: monitor use, keep logs, run a fundamental-rights impact assessment'],deadline:'Under the 2026 Digital Omnibus, Annex III obligations now apply from 2 December 2027.'},
-  limited:{cls:'limited',color:'#5b8def',label:'Limited risk',head:'This carries transparency obligations.',body:'Your system is not high-risk, but because it interacts with people or generates content, the Act requires transparency — people must be told they are dealing with AI.',obligations:['Tell users they are interacting with an AI system','Label AI-generated or manipulated content (including deepfakes)','Mark synthetic media in a machine-readable way','Keep clear user-facing disclosures and records'],deadline:'Transparency obligations (Article 50) apply from 2 August 2026.'},
-  minimal:{cls:'minimal',color:'var(--success)',label:'Minimal risk',head:'This appears to be minimal-risk.',body:'Most AI systems fall here and face no specific obligations under the Act. Even so, voluntary codes of conduct and good governance are smart — your risk profile can change as the system evolves.',obligations:['No mandatory AI Act obligations at present','Consider a voluntary code of conduct','Build AI literacy across your team (expected from Feb 2025)','Re-assess if the system\'s purpose or capabilities change'],deadline:'No specific deadline — but AI-literacy expectations have applied since 2 February 2025.'}
+  prohibited:{cls:'prohibited',color:'#e2655b',label:'Prohibited',head:'This use appears to fall under a banned practice.',body:'Article 5 of the EU AI Act bans certain AI practices outright. If your system genuinely fits one of these, it cannot be placed on the EU market or used in the EU — redesign or discontinuation is usually required.',obligations:['Stop or fundamentally redesign the prohibited functionality','Document why the system is now out of scope of Article 5','Assess exposure for any past or ongoing use','Take urgent specialist legal advice before proceeding'],deadline:'Article 5 prohibitions have applied since 2 February 2025. Those on intimate imagery and child sexual abuse material, points (ba) and (bb), apply from 2 December 2026 on the conditions in Article 5(1a) and (1b).'},
+  high:{cls:'high',color:'var(--lamp-core)',label:'High-risk',head:'This is likely a high-risk AI system.',body:'High-risk systems are permitted but carry the Act\'s most substantial obligations — risk management, data governance, technical documentation, human oversight, and conformity assessment.',obligations:['Establish a risk-management system across the lifecycle','Ensure data governance and high-quality training/validation data','Prepare technical documentation and keep automatic logs','Build in meaningful human oversight','Providers: conformity assessment, and EU database registration for Annex III systems','Deployers: monitor use and keep logs; certain deployers also carry out a fundamental rights impact assessment (Article 27)'],deadline:'Annex III obligations apply from 2 December 2027.'},
+  limited:{cls:'limited',color:'#5b8def',label:'Limited risk',head:'This carries transparency obligations.',body:'Your system is not high-risk, but because it interacts with people or generates content, the Act requires transparency — people must be told they are dealing with AI.',obligations:['Providers: design the system so people know they are interacting with AI','Providers: mark synthetic outputs in a machine-readable way','Deployers: disclose deepfakes and AI-generated public-interest text','Deployers: inform people exposed to emotion recognition or biometric categorisation','Keep clear records of your disclosures'],deadline:'Article 50 has applied since 2 August 2026. Generative systems placed on the market before that date meet the marking duty from 2 December 2026.'},
+  minimal:{cls:'minimal',color:'var(--success)',label:'Minimal risk',head:'This appears to be minimal-risk.',body:'Most AI systems fall here. The AI literacy duty in Article 4 applies to providers and deployers, and good governance keeps your position clear as the system changes.',obligations:['Take measures to support AI literacy among staff (Article 4)','Keep a record of this classification','Consider a voluntary code of conduct','Re-assess when the system’s purpose or capabilities change'],deadline:'The AI literacy duty has applied since 2 February 2025.'}
 };
 var aS=0,aA={};
 function aRn(){
@@ -1692,6 +1694,14 @@ function aTgN(){var s=AS[aS];var on=document.getElementById('aNB').checked;aA[s.
 function aUN(){var s=AS[aS];var a=aA[s.key];var ok=s.type==='single'?!!a:(Array.isArray(a)&&a.length>0);var n=document.getElementById('aNext');if(n)n.disabled=!ok;}
 function aHs(k){var a=aA[k]||[];return a.length>0&&!a.includes(-1);}
 function aCl(){var t;if(aHs('prohibited'))t='prohibited';else if(aHs('high'))t='high';else if(aHs('limited'))t='limited';else t='minimal';aShR(t);}
+function aDl(key,t){
+  if(key!=='high')return t.deadline;
+  var a=aA.high||[],last=AS[2].opts.length-1;
+  var prod=a.indexOf(last)>-1,area=a.some(function(i){return i>-1&&i<last;});
+  if(prod&&area)return 'Annex III obligations apply from 2 December 2027; Annex I product obligations from 2 August 2028.';
+  if(prod)return 'Annex I product obligations apply from 2 August 2028.';
+  return t.deadline;
+}
 function aShR(key){
   var t=AT[key];
   document.getElementById('aNav').style.display='none';
@@ -1709,7 +1719,7 @@ function aShR(key){
     '<p style="font-size:1rem;margin-bottom:8px">'+t.head+'</p>'+
     '<p style="color:var(--mist);font-size:.9375rem">'+t.body+'</p>'+
     '<p style="color:var(--mist);font-size:.875rem;margin-top:8px"><em>'+rn+'</em></p>'+
-    '<div class="assess-deadline"><b>Timeline:</b> '+t.deadline+'</div>'+
+    '<div class="assess-deadline"><b>Timeline:</b> '+aDl(key,t)+'</div>'+
     '<h4>What to do next</h4><ul>'+t.obligations.map(function(o){return '<li>'+o+'</li>';}).join('')+'</ul>'+
     '<div style="background:var(--glass-blue);border:1px solid var(--hairline);border-radius:12px;padding:20px;margin-top:22px;text-align:center">'+
       '<p style="color:var(--paper);margin-bottom:14px"><b>Want this checked properly?</b><br><span style="color:var(--mist)">Adesanya AI Advisory can confirm your classification, map your obligations, and build a compliance plan.</span></p>'+
